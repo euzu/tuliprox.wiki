@@ -30,7 +30,7 @@ Is optional and used for api-endpoints for xtream and m3u server mimicking.
 Detailled explanation is [[here|api-proxy]].
 
 
-Other Topics
+## Other Topics
 - [[Program Arguments|program_arguments]]
 - [[Compilation|compilation]]
 - [[Docker|docker]]
