@@ -18,13 +18,17 @@ There are three configuration files in yaml format.
 - api-proxy.yml
 
 ## config.yml
-Is mandatory to run `m3u-filter`.
+Is mandatory to run `m3u-filter`.  
+Detailled explanation is [[here|config.yml]].
 
 ## mapping.yml
-Is optional and used for advanced mapping functionality.
+Is optional and used for advanced mapping functionality.  
+Detailled explanation is [[here|mapping.yml]].
 
 ## api-proxy.yml
-Is optional and used for api-endpoints for xtream and m3u server mimicking.
+Is optional and used for api-endpoints for xtream and m3u server mimicking.  
+Detailled explanation is [[here|api-proxy.yml]].
+
 
 
 
