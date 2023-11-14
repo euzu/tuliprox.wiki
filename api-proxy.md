@@ -11,6 +11,7 @@ instead of username+password
 To access the api for: 
 - `xtream` use url like `http://192.169.1.2/player_api.php?username={}&password={}`
 - `m3u` use url `http://192.169.1.2/get.php?username={}&password={}`
+  
 or with token
 - `xtream` use url like `http://192.169.1.2/player_api.php?token={}`
 - `m3u` use url `http://192.169.1.2/get.php?token={}`
