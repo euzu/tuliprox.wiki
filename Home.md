@@ -29,6 +29,26 @@ Detailled explanation is [[here|mapping]].
 Is optional and used for api-endpoints for xtream and m3u server mimicking.  
 Detailled explanation is [[here|api-proxy]].
 
+## Program Arguments
+```
+Extended M3U playlist filter
 
+Usage: m3u-filter [OPTIONS]
 
+Options:
+  -c, --config <CONFIG>        The config file
+  -t, --target <TARGET>        The target to process
+  -m, --mapping <MAPPING>      The mapping file
+  -a, --api-proxy <API_PROXY>  The user file
+  -s, --server                 Run in server mode
+  -l, --log-level <LOG_LEVEL>  log level
+  -h, --help                   Print help
+  -V, --version                Print version
+```
 
+`m3u-filter`searches in the current directory for the configuration files.  
+If they are somewhere else you need to specifiy the locations
+with the arguments `-c`, `-m` and `-a`.  
+
+If you run `m3u-filter`in `cli-mode` (running from terminal and without the `-s` argument),
+you can define specific targets to update with the `-t` argument. You can write multiple `-t` arguments.
