@@ -32,5 +32,6 @@ Detailled explanation is [[here|api-proxy]].
 
 ## Other Topics
 - [[Program Arguments|program_arguments]]
+- [[Logging|logging]]
 - [[Compilation|compilation]]
 - [[Docker|docker]]
