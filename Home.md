@@ -11,7 +11,7 @@ Some of the `m3u-filter` features are:
 - watch changes in groups and get messages
 
 
-`m3u-filter` needs configurations for ding his job.
+`m3u-filter` needs configurations for doing its job.
 There are three configuration files in yaml format.
 - config.yml
 - mapping.yml
