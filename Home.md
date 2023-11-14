@@ -52,3 +52,7 @@ with the arguments `-c`, `-m` and `-a`.
 
 If you run `m3u-filter`in `cli-mode` (running from terminal and without the `-s` argument),
 you can define specific targets to update with the `-t` argument. You can write multiple `-t` arguments.
+
+If you run with `-s` argument, the `-t` is ignored. This starts `m3u-filter`in server mode.  
+In Server mode the `Web-UI` is accesible through a browser. The port is defined in the [[config.yml|config]] file.
+The Url should look like `http://<IP-Address>:<Port>`.  You need to replace `<IP-Address>` and `<Port>`
