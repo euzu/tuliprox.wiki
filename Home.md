@@ -14,21 +14,9 @@ Some of the `m3u-filter` features are:
 
 `m3u-filter` needs configurations for doing its job.
 There are three configuration files in yaml format.
-- [[config.yml|config]]
-- [[mapping.yml|mapping]]
-- [[api-proxy.yml|api-proxy]]
-
-## `config.yml`
-Is mandatory to run `m3u-filter`.  
-Detailled explanation is [[here|config]].
-
-## `mapping.yml`
-Is optional and used for advanced mapping functionality.  
-Detailled explanation is [[here|mapping]].
-
-## `api-proxy.yml`
-Is optional and used for api-endpoints for xtream and m3u server mimiking.  
-Detailled explanation is [[here|api-proxy]].
+- [[config.yml|config]]  is mandatory to run `m3u-filter`
+- [[mapping.yml|mapping]]  is optional and used for advanced mapping functionality
+- [[api-proxy.yml|api-proxy]] is optional and used for api-endpoints for xtream and m3u server mimiking
 
 
 ## Other Topics
