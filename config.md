@@ -1,5 +1,16 @@
 ## `config.yml`
 
+
+- [[api|config_api]]
+- [[threads|config_threads]]
+- [[working_dir|config_working_dir]]
+- [[schedule|config_schedule]]
+- [[messaging|config_messaging]]
+- [[video|config_video]]
+- [[templates|config_templates]]
+- [[sources|config_sources]]
+
+
 An example config file looks like:
 
 ```yaml
@@ -98,12 +109,3 @@ sources:
           order: asc
 
 ```
-
-- [[api|config_api]]
-- [[threads|config_threads]]
-- [[working_dir|config_working_dir]]
-- [[schedule|config_schedule]]
-- [[messaging|config_messaging]]
-- [[video|config_video]]
-- [[templates|config_templates]]
-- [[sources|config_sources]]
