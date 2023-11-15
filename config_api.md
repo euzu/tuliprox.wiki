@@ -1,4 +1,5 @@
-# `api`
+**`api`**
+
 ```yaml
 api: {host: localhost, port: 8901, web_root: ./web}
 ```
