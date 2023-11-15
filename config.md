@@ -1,30 +1,214 @@
-## 1. `config.yml`
+## `config.yml`
 
-Top level entries in the config files are:
-* `api`
-* `working_dir`
-* `templates` _optional_
-* `sources`
-* `threads` _optional_
-* `messaging`  _optional_
-* `video` _optional_
+An example config file looks like:
 
-### 1.1. `threads`
-If you are running on a cpu which has multiple cores, you can set for example `threads: 2` to run two threads.
-Don't use too many threads, you should consider max of `cpu cores * 2`.
+```yaml
+api: { host: 127.0.0.1, port: 8901, web_root: /home/m3u-filter/web }
+threads: 0
+working_dir: /home/m3u-filter/data
+# sec  min   hour   day of month   month   day of week   year
+schedule: "0  0  8,12,16,20,22,1  *  *  *  *"
+messaging:
+  notify_on:
+    - error
+    - info
+    - stats
+  telegram:
+    bot_token: '<your telegram bot token>'
+    chat_ids:
+      - <your telegram chat_id>
+video:
+  web_search: 'https://www.imdb.com/search/title/?title={}'
+  extensions:
+    - mkv
+    - mp4
+    - avi
+  download:
+    headers:
+      User-Agent: "AppleTV/tvOS/9.1.1."
+      Accept: "video/*"
+    directory: /tmp/
+    organize_into_directories: true
+    episode_pattern: '.*(?P<episode>[Ss]\d{1,2}(.*?)[Ee]\d{1,2}).*'
+templates:
+  - name: DE_CHAN
+    value: Group ~ "^.DE.*"
+  - name: FR_CHAN
+    value: Group ~ "^.FR.*"
+  - name: ALL_CHAN
+    value: >-
+      !DE_CHAN! OR
+      !FR_CHAN!
+sources:
+  inputs:
+    - enabled: true
+      type: xtream
+      headers:
+        User-Agent: "Mozilla/5.0 (Linux; Tizen 2.3) AppleWebKit/538.1 (KHTML, like Gecko)Version/2.3 TV Safari/538.1"
+        Accept: application/json
+        Accept-Encoding: gzip
+      url: 'http://localhost:8080'
+      username: test
+      password: test
+  targets:
+    - name: pl1
+      filename: playlist_1.m3u
+      type: m3u
+      filter: '!ALL_CHAN!'
+      options: { ignore_logo: true }
+      rename:
+        - { field: group, new_name: 1. DE$1, pattern: ^DE(.*) }
+      sort:
+        groups:
+          order: asc
+      mapping:
+        - France TNT
+        - France Premium
+        - Belgique
+        - Suisse
+        - Canada
+      watch:
+        - 'FR - Movies'
+    - name: plxtream
+      filename: playlist_1
+      type: xtream
+      filter: '!FR_CHAN!'
+      options: { ignore_logo: true, xtream_skip_live_direct_source: true, , xtream_skip_video_direct_source: true, }
+      rename:
+        - { field: group, new_name: 1. DE$1, pattern: ^DE(.*) }
+      sort:
+        groups:
+          order: asc
+      mapping:
+        - France TNT
+        - France Premium
+        - Belgique
+        - Suisse
+        - Canada
+      watch:
+        - 'FR - Movies'
+    - filename: playlist_strm
+      type: strm
+      filter: 'Group ~ "^tv-shows.*"'
+      options: { ignore_logo: true, cleanup: true, underscore_whitespace: false, kodi_style: true }
+      rename:
+        - { field: group, new_name: 1. FR$1, pattern: ^FR(.*) }
+      sort:
+        groups:
+          order: asc
+
+```
+
+### `api`
+```yaml
+api: {host: localhost, port: 8901, web_root: ./web}
+```
+
+`api` contains the `server-mode` settings. To run `m3u-filter` in `server-mode` you need to start it with the `-s`cli argument.  
+
+- `host` is the hostname or ip-address  like `192.168.0.2`  or  `my-server.fr`
+- `port` is the port 
+- `web_root`is the path which contains the frontend files.
+
+### `threads`
+```yaml
+threads: 0
+```
+
+If you are running on a cpu which has multiple cores, you can set for example `threads: 2` to run two threads.  
+Don't use too many threads, you should consider max of `cpu cores * 2`.  
 Default is `0`.
 
-### 1.2. `api`
-`api` contains the `server-mode` settings. To run `m3u-filter` in `server-mode` you need to start it with the `-s`cli argument.
--`api: {host: localhost, port: 8901, web_root: ./web}`
+> Be aware, if you have multiple sources with the same provider and you use mutiple threads, the provider can block your requests.
 
-### 1.3. `working_dir`
+### `working_dir`
+```yaml
+working_dir: ./data
+```
+
 `working_dir` is the directory where files are written which are given with relative paths.
--`working_dir: ./data`
 
-With this configuration, you should create a `data` directory where you execute the binary.
+The generated files are placed under this directory.
 
-### 1.4 `templates`
+### `schedule`
+```yaml
+#   sec  min   hour   day of month   month   day of week   year
+schedule: "0  0  8,20  *  *  *  *"
+```
+> This example starts the update every day at 8 AM and 8 PM
+
+Schedule is optional.
+
+At the given times the complete processing is started. Do not start it every second or minute.
+You could be banned from your provider. Twice a day should be enough.
+
+### `messaging`
+`messaging` is an optional configuration for receiving messages.
+Currently only `telegram` is supported.
+
+Messaging is Opt-In, you need to set the `notify_on` message types which are
+- `info`
+- `stats`
+- `error`
+
+```yaml
+messaging:
+  notify_on:
+    - info
+    - stats
+    - error
+  telegram:
+    bot_token: '<telegram bot token>'
+    chat_ids:
+      - '<telegram chat id>'
+```
+
+For more information: [Telegram bots](https://core.telegram.org/bots/tutorial)
+
+
+### `video`
+```yaml
+video:
+  web_search: 'https://www.imdb.com/search/title/?title={}'
+  extensions:
+    - mkv
+    - mp4
+    - avi
+  download:
+    headers:
+      User-Agent: "AppleTV/tvOS/9.1.1."
+      Accept: "video/*"
+    directory: /tmp/
+    organize_into_directories: true
+    episode_pattern: '.*(?P<episode>[Ss]\\d{1,2}(.*?)[Ee]\\d{1,2}).*'
+```
+
+`video` is optional.
+
+* `web_search` is _optional_
+example: `https://www.imdb.com/search/title/?title={}`
+This is used by the `Web-UI` to search in movie databases.  
+It requires:
+  - `episode_pattern` to remove episode suffix from titles for searching. 
+  - `extensions` to identifiy vod files.
+
+* `extensions` are a list of video file extensions like `mp4`, `avi`, `mkv`.  
+This is used for categorizing urls from `M3U` sources and used by the `Web-UI` to provide specific features.  
+When you have input `m3u` and output `xtream` the url's with the matching endings will be categorized as `video`.
+
+* `download` is _optional_ and is only necessary if you want to download the video files from the ui 
+to a specific directory. if defined, the download button from the `ui` is available.
+  - `headers` _optional_, download headers
+  - `organize_into_directories` _optional_, orgainize downloads into directories  
+  - `episode_pattern` _optional_ if you download episodes, the suffix like `S01.E01` should be removed to place all 
+files into one folder. The named capture group `episode` is mandatory.  
+Example: `.*(?P<episode>[Ss]\\d{1,2}(.*?)[Ee]\\d{1,2}).*`  
+It requires:
+  - `episode_pattern` to remove episode suffix from titles when `organize_into_directories` is set `true`. 
+  - `extensions` to identifiy vod files.
+
+
+### `templates`
 If you have a lot of repeats in you regexps, you can use `templates` to make your regexps cleaner.
 You can reference other templates in templates with `!name!`.
 ```yaml
@@ -297,70 +481,3 @@ watch:
 Changes from this groups will be printed as info on console and send to 
 the configured messaging (f.e. telegram channel).
 
-### 1.6 `messaging`
-`messaging` is an optional configuration for receiving messages.
-Currently only telegram is supported.
-
-Messaging is Opt-In, you need to set the `notify_on` message types which are
-- `info`
-- `stats`
-- `error`
-
-```yaml
-messaging:
-  notify_on:
-    - info
-    - stats
-    - error
-  telegram:
-    bot_token: '<telegram bot token>'
-    chat_ids:
-      - '<telegram chat id>'
-```
-
-For more information: [Telegram bots](https://core.telegram.org/bots/tutorial)
-
-### 1.7 `video`
-`video` is optional.
-
-It has 2 entries `extensions` and `download`.
-
-- `extensions` are a list of video file extensions like `mp4`, `avi`, `mkv`.  
-When you have input `m3u` and output `xtream` the url's with the matching endings will be categorized as `video`.
-
-- `download` is _optional_ and is only necessary if you want to download the video files from the ui 
-to a specific directory. if defined, the download button from the `ui` is available.
-  - `headers` _optional_, download headers
-  - `organize_into_directories` _optional_, orgainize downloads into directories  
-  - `episode_pattern` _optional_ if you download episodes, the suffix like `S01.E01` should be removed to place all 
-files into one folder. The named capture group `episode` is mandatory.  
-Example: `.*(?P<episode>[Ss]\\d{1,2}(.*?)[Ee]\\d{1,2}).*`
-- `web_search` is _optional_, example: `https://www.imdb.com/search/title/?title={}`, 
-define `download.episode_pattern` to remove episode suffix from titles. 
-
-```yaml
-video:
-  web_search: 'https://www.imdb.com/search/title/?title={}'
-  extensions:
-    - mkv
-    - mp4
-    - avi
-  download:
-    headers:
-      User-Agent: "AppleTV/tvOS/9.1.1."
-      Accept: "video/*"
-    directory: /tmp/
-    organize_into_directories: true
-    episode_pattern: '.*(?P<episode>[Ss]\\d{1,2}(.*?)[Ee]\\d{1,2}).*'
-```
-
-### 1.7 `schedule`
-Schedule is optional.
-Format is
-```yaml
-#   sec  min   hour   day of month   month   day of week   year
-schedule: "0  0  8,20  *  *  *  *"
-```
-
-At the given times the complete processing is started. Do not start it every second or minute.
-You could be banned from your server. Twice a day should be enough.
