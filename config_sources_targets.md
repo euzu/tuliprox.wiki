@@ -12,7 +12,7 @@ Has the following top level entries:
 - `mapping` _optional_
 - `watch` _optional_
 
-### 1.5.2.1 `sort`
+### `sort`
 Has three top level attributes
 - `match_as_ascii` _optional_ default is `false`
 - `groups`
@@ -36,7 +36,7 @@ sort:
     - { field: name,  group_pattern: '^DE.*',  order: asc }
 ```
 
-### 1.5.2.2 `output`
+### `output`
 
 Is a list of output format:
 Each format has 2 properties 
@@ -61,11 +61,11 @@ output:
     filename: {}.m3u
 ```
 
-### 1.5.2.3 `processing_order`
+### `processing_order`
 The processing order (Filter, Rename and Map) can be configured for each target with:
 `processing_order: frm` (valid values are: frm, fmr, rfm, rmf, mfr, mrf. default is frm)
 
-### 1.5.2.4 `options`
+### `options`
 - ignore_logo `true` or `false` 
 - underscore_whitespace `true` or `false`
 - cleanup `true` or `false`
@@ -78,7 +78,7 @@ The processing order (Filter, Rename and Map) can be configured for each target 
 - `cleanup` deletes the directory given at `filename`.
 - `kodi_style` tries to rename `filename` with [kodi style](https://kodi.wiki/view/Naming_video_files/TV_shows).
 
-### 1.5.2.5 `filter`
+### `filter`
 The filter is a string with a filter statement.
 The filter can have UnaryExpression `NOT`, BinaryExpression `AND OR`, and Comparison `(Group|Title|Name|Url) ~ "regexp"`.
 Filter fields are `Group`, `Title`, `Name` and `Url`.
@@ -91,7 +91,7 @@ but lacks a few features like look around and backreferences.
 To test the regular expression i use [regex101.com](https://regex101.com/).
 Don't forget to select `Rust` option which is under the `FLAVOR` section on the left.
 
-### 1.5.2.6 `rename`
+### `rename`
 Is a List of rename configurations. Each configuration has 3 top level entries.
 - `field` can be  `group`, `title`, `name` or `url`.
 - `pattern` is a regular expression like `'^TR.:\s?(.*)'`
@@ -108,78 +108,11 @@ In the above example each entry starting with `DE` will be prefixed with `1.`.
 
 (_Please be aware of the processing order. If you first map, you should match the mapped entries!_)
 
-### 1.5.2.7 `mapping`
+### `mapping`
 `mapping: <list of mapping id's>`
 The mappings are defined in a file `mapping.yml`. The filename can be given as `-m` argument.
 
-## Example config file
-```yaml
-threads: 4
-working_dir: ./data
-api:
-  host: localhost
-  port: 8901
-  web_root: ./web
-templates:
-- name: PROV1_TR
-  value: >-
-    Group ~ "(?i)^.TR.*Ulusal.*" OR
-    Group ~ "(?i)^.TR.*Dini.*" OR
-    Group ~ "(?i)^.TR.*Haber.*" OR
-    Group ~ "(?i)^.TR.*Belgesel.*"
-- name: PROV1_DE
-  value: >-
-    Group ~ "^(?i)^.DE.*Nachrichten.*" OR
-    Group ~ "^(?i)^.DE.*Freetv.*" OR
-    Group ~ "^(?i)^.DE.*Dokumentation.*"
-- name: PROV1_FR
-  value: >-
-    Group ~ "((?i)FR[:|])?(?i)TF1.*" OR
-    Group ~ "((?i)FR[:|])?(?i)France.*"
-- name: PROV1_ALL
-  value:  "!PROV1_TR! OR !PROV1_DE! OR !PROV1_FR!"
-sources:
-  - inputs:
-      - enabled: true
-        url: http://myserver.net/playlist.m3u
-        persist: ./playlist_{}.m3u
-    targets:
-      - name: pl1
-        output:
-          - type: m3u
-            filename: playlist_1.m3u
-        processing_order: frm
-        options:
-          ignore_logo: true
-        sort:
-          order: asc
-        filter: "!PROV1_ALL!" 
-        rename:
-          - field: group
-            pattern: ^DE(.*)
-            new_name: 1. DE$1
-      - name: pl1strm
-        enabled: false
-        output:
-          - type: strm
-            filename: playlist_strm
-        options:
-          ignore_logo: true
-          underscore_whitespace: false
-          kodi_style: true
-          cleanup: true
-        sort:
-          order: asc
-        filter: "!PROV1_ALL!"
-        mapping:
-           - France
-        rename:
-          - field: group
-            pattern: ^DE(.*)
-            new_name: 1. DE$1
-```
-
-### 1.5.2.8 `watch`
+### `watch`
 For each target with a *unique name*, you can define a watched groups.
 It is a list of final group names from this target playlist. 
 Final means in this case: the name in the resulting playlist after applying all steps
