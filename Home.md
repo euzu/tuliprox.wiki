@@ -14,9 +14,9 @@ Some of the `m3u-filter` features are:
 
 `m3u-filter` needs configurations for doing its job.
 There are three configuration files in yaml format.
-- config.yml
-- mapping.yml
-- api-proxy.yml
+- [[config.yml|config]]
+- [[mapping.yml|mapping]]
+- [[api-proxy.yml|api-proxy]]
 
 ## `config.yml`
 Is mandatory to run `m3u-filter`.  
