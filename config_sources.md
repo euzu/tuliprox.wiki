@@ -1,10 +1,10 @@
-**`sources`**
+## sources
 
 `sources` is a sequence of source definitions, which have two top level entries:
--`inputs`
--`targets`
+- `inputs`
+- `targets`
 
-### 1.5.1 `inputs`
+### `inputs`
 `inputs` is a list of sources.
 
 Each input has the following attributes:
@@ -62,7 +62,7 @@ sources:
 ```
 
 
-### 1.5.2 `targets`
+### `targets`
 Has the following top level entries:
 - `enabled` _optional_ default is `true`, if you disable the processing is skipped
 - `name` _optional_ default is `default`, if not default it has to be unique, for running selective targets
