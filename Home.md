@@ -1,4 +1,5 @@
-# m3u-filter
+# 1. m3u-filter
+
 Some of the `m3u-filter` features are:
 - `filter`, `raname`, `map` entries of playlists with `regular-expressions`
 - mimick `XTREAM`-Server or a `M3U`-Server with api-endpoints
@@ -17,20 +18,20 @@ There are three configuration files in yaml format.
 - mapping.yml
 - api-proxy.yml
 
-## config.yml
+## 1.1. config.yml
 Is mandatory to run `m3u-filter`.  
 Detailled explanation is [[here|config]].
 
-## mapping.yml
+## 1.1. mapping.yml
 Is optional and used for advanced mapping functionality.  
 Detailled explanation is [[here|mapping]].
 
-## api-proxy.yml
+# 1.1. api-proxy.yml
 Is optional and used for api-endpoints for xtream and m3u server mimiking.  
 Detailled explanation is [[here|api-proxy]].
 
 
-## Other Topics
+## 1.1. Other Topics
 - [[Program Arguments|program_arguments]]
 - [[Logging|logging]]
 - [[Compilation|compilation]]
