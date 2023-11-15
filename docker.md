@@ -17,7 +17,7 @@ CMD ["/m3u-filter", "-s", "-c", "/config.yml"]
 ```
 Image
 ```sh
-docker build -t m3u-filter .
+> docker build -t m3u-filter .
 ```
 docker-compose.yml
 ```dockerfile
