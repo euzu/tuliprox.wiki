@@ -117,7 +117,7 @@ Suffix is a map of key value pairs. Valid keys are
 
 The special text `<tag:tag_name>` is used to append the tag if not empty.
 Example:
-```
+```yaml
   suffix:
      name: '<tag:quality>'
      title: '-=[<tag:group>]=-'
@@ -135,7 +135,7 @@ Suffix is a map of key value pairs. Valid keys are
 
 The special text `<tag:tag_name>` is used to append the tag if not empty
 Example:
-```
+```yaml
   suffix:
      name: '<tag:quality>'
      title: '-=[<tag:group>]=-'
@@ -161,7 +161,7 @@ Attributes is a map of key value pairs. Valid keys and values are:
 - `source`
 
 Example configuration is:
-```
+```yaml
 assignments:
    title: name
 ```
