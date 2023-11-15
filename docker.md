@@ -1,6 +1,6 @@
 ## Dockerize
 Dockerfile
-```
+```dockerfile
 FROM gcr.io/distroless/base-debian12 as build
 
 FROM scratch
@@ -16,11 +16,11 @@ COPY ./web /web
 CMD ["/m3u-filter", "-s", "-c", "/config.yml"]
 ```
 Image
-```
+```sh
 docker build -t m3u-filter .
 ```
 docker-compose.yml
-```
+```dockerfile
 version: '3'
 services:
   m3u-filter:
