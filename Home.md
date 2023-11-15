@@ -2,7 +2,7 @@
 
 Some of the `m3u-filter` features are:
 - `filter`, `raname`, `map` entries of playlists with `regular-expressions`
-- mimick `XTREAM`-Server or a `M3U`-Server with api-endpoints
+- mimik `XTREAM`-Server or a `M3U`-Server with api-endpoints
 - create files for `Kodi`
 - process *one*/*multiple* source(s) and produce *one*/*multiple* playlist(s)
 - use templates for filter to avoid repetitions
