@@ -37,7 +37,7 @@ services:
 ```
 
 The image should be around 15MB.
-```
+```sh
 m3u-filter$ docker images
 REPOSITORY                             TAG       IMAGE ID       CREATED        SIZE
 m3u-filter                             latest    c59e1edb9e56   1 day ago     14.6MB
