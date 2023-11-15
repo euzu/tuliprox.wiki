@@ -26,7 +26,7 @@ Is optional and used for advanced mapping functionality.
 Detailled explanation is [[here|mapping]].
 
 ## api-proxy.yml
-Is optional and used for api-endpoints for xtream and m3u server mimicking.  
+Is optional and used for api-endpoints for xtream and m3u server mimiking.  
 Detailled explanation is [[here|api-proxy]].
 
 
