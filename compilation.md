@@ -3,7 +3,17 @@
 # Compilation
 
 ## `Static binary for docker`
-### Install prerequisites
+
+### `cross`compile
+
+Ease way to compile is a docker toolchain `cross`
+
+```sh
+rust install cross
+env  RUSTFLAGS="--remap-path-prefix $HOME=~" cross build --release --target x86_64-unknown-linux-musl
+```
+
+### Manual compile - install prerequisites
 ```
 rustup update
 sudo apt-get install pkg-config musl-tools libssl-dev
