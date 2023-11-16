@@ -37,6 +37,18 @@ cargo build --release --target x86_64-pc-windows-gnu
 
 ## `Cross compile for Raspberry Pi 2/3/4 on linux`
 
+### `cross`compile
+
+Ease way to compile is a docker toolchain `cross`
+
+```sh
+rust install cross
+env  RUSTFLAGS="--remap-path-prefix $HOME=~" cross build --release --target armv7-unknown-linux-musleabihf
+```
+
+
+### Manual compile
+
 Instructions from [chacin.dev/blog](https://chacin.dev/blog/cross-compiling-rust-for-the-raspberry-pi/)  
 
 Install target  
