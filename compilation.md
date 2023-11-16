@@ -46,24 +46,3 @@ rust install cross
 env  RUSTFLAGS="--remap-path-prefix $HOME=~" cross build --release --target armv7-unknown-linux-musleabihf
 ```
 
-
-### Manual compile
-
-Instructions from [chacin.dev/blog](https://chacin.dev/blog/cross-compiling-rust-for-the-raspberry-pi/)  
-
-Install target  
-```shell
-rustup target add armv7-unknown-linux-gnueabihf
-```
-Download [toolchain](https://developer.arm.com/downloads/-/gnu-a) `gcc-arm-xx.x-xx.xx-x86_64-arm-none-linux-gnueabihf.tar.xz`
-unpack the archive and let's assume the path is `<PATH_TO_TOOLCHAIN>`  
-
-Crosscompile with
-```shell
-env RUSTFLAGS="--remap-path-prefix $HOME=~" cargo build --release --target armv7-unknown-linux-gnueabihf --config target.armv7-unknown-linux-gnueabihf.linker=\"<PATH_TO_TOOLCHAIN>/bin/arm-none-linux-gnueabihf-gcc\"
-```
-
-> <PATH_TO_TOOLCHAIN>  should be replaced with the real path
-
-
-
