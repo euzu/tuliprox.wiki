@@ -24,3 +24,10 @@ There are three configuration files in yaml format.
 - [[Logging|logging]]
 - [[Compilation|compilation]]
 - [[Docker|docker]]
+
+
+## Overview
+
+`m3u-filter`can merge multiple inputs to multiple output formats
+
+![m3u-filter-overview](https://github.com/euzu/m3u-filter/assets/33094714/9a3449ac-c646-4bb4-a5ab-320a588d35c8)
