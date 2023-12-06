@@ -14,6 +14,7 @@ Each input has the following attributes:
   - `pasword`only mandatory for type `xtream`
   - `prefix` is optional, it is applied to the given field with the given value
   - `suffix` is optional, it is applied to the given field with the given value
+  - `options` _optional_
 
 `persist` should be different for `m3u` and `xtream` types. For `m3u` use full filename like `./playlist_{}.m3u`.
 For `xtream` use a prefix like `./playlist_`
@@ -22,6 +23,11 @@ For `xtream` use a prefix like `./playlist_`
 They have 2 fields:
   - `field` can be `name` , `group`, `title`
   - `value` a static text
+
+
+`options`  
+input options for `xtream` 
+- `xtream_info_cache` caches movie and series info to disk.
 
 Example input config for `m3u`
 ```yaml
