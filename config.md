@@ -4,6 +4,7 @@
 - [[api|config_api]]
 - [[threads|config_threads]]
 - [[working_dir|config_working_dir]]
+- [[backup_dir|config_backup_dir]]
 - [[schedule|config_schedule]]
 - [[messaging|config_messaging]]
 - [[video|config_video]]
@@ -15,6 +16,7 @@ An example config file looks like:
 api: { host: 127.0.0.1, port: 8901, web_root: /home/m3u-filter/web }
 threads: 0
 working_dir: /home/m3u-filter/data
+backup_dir: /home/m3u-filter/.backup
 # sec  min   hour   day of month   month   day of week   year
 schedule: "0  0  8,12,16,20,22,1  *  *  *  *"
 messaging:
