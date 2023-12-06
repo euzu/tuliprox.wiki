@@ -30,6 +30,8 @@ When you define credentials for a `target`, ensure that this target has
 `output` format  `xtream`or `m3u`.
 
 
+the `proxy` property can be `reverse`or `reirect`. `reverse` means the streams are going through m3u-filter, `redirect` means the streams are comming from your provider.
+
 ```yaml
 server:
   protocol: http
@@ -42,6 +44,6 @@ server:
 user:
   - target: pl1
     credentials:
-      - {username: x3452, password: ztrhgrGZrt83hjerter, token: 4342sdfr3424}
+      - {username: x3452, password: ztrhgrGZrt83hjerter, token: 4342sdfr3424, proxy: reverse}
 ```
 
