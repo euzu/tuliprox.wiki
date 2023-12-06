@@ -27,7 +27,7 @@ They have 2 fields:
 
 `options`  
 input options for `xtream` 
-- `xtream_info_cache` caches movie and series info to disk.
+- `xtream_info_cache` caches movie and series info to disk to reduce network traffic to provider.
 
 Example input config for `m3u`
 ```yaml
