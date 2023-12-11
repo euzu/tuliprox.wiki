@@ -55,6 +55,16 @@ Each format has 2 properties
 - `xtream_skip_live_direct_source` 
 - `xtream_skip_video_direct_source`
 
+
+`m3u` output has additional options
+Because xtream api delivers only the metadata to series, we need to fetch the series and resolve them. But be aware,
+each series info entry needs to be fetched one by one. 
+- `xtream_resolve_series` if is set to `true` and you have xtream input and m3u output, the series are fetched and resolved.
+This can cause a lot of requests to the provider. Be cautious when using this option.  
+- `xtream_resolve_series_delay` to avoid a provider ban you can set the seconds between series_info_request's. Default is 2 seconds.
+But be aware that the more series entries there are, the longer the process takes. 
+
+
 ```yaml
 output:
   - type: m3u
