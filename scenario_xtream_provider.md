@@ -104,7 +104,49 @@ All this information are now defined in `api-proxy.yml`.
 
 Start `m3u-filter`,  fire up your IPTV-Application, enter credentials and watch.
 
+# It works well, but I don't need all the channels, how can I filter?
 
+You need to understand regular expressions to define filters. A good site for learning and testing regular expressions is [regex101.com](https://regex101.com). Don't forget to set FLAVOR on the left side to Rust.
+
+To adjust the filter, you must change the `source.yml` file.
+What we have currently is: (for a better overview I have removed some parts and marked them with ...)
+
+```yaml
+templates:
+- name: ALL_CHAN
+  value: 'Group ~ ".*"'
+sources:
+- inputs:
+    - type: xtream
+      ...
+  targets:
+    - name: all_channels
+      output:
+        - type: xtream
+      filter: "!ALL_CHAN!"
+      ...
+```
+
+We use templates to make the filters easier to maintain and read.
+
+Ok now let's start.
+
+First: We have a lot of channel groups we dont need.
+
+`m3u-filter` excludes or includes groups or channels based on filter. Usable fields for filter are `Group`, `Name` and `Title`.
+The simplest filter is:
+
+`<Field> ~ <Regular Expression>`.  For example  `Group ~ ".*"`. This means include all categories.
+
+Ok, if you only want the Shopping categories, here it is: `Group ~ ".*Shopping.*"`. This includes all categories whose name contains shopping.
+
+Wait, we are missing groups that contain 'shopping'. Regular expressions are case-sensitive. You must explicitly define a case-insensitive regexp. `Group ~ "(?i).*Shopping.*"` will match everything containing Shopping, sHopping, ShOppInG,....
+
+But what if i want to revert the filter? I dont want any Shppping channel. How can i achieve this. Very simple use `NOT`.
+`NOT(Group ~ "(?i).*Shopping.*")`. Thats it. 
+
+
+You can combine Filter with AND and OR to create more complex filter.
 
 
 
