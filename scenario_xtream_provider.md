@@ -6,6 +6,7 @@ The provider gives you:
 - the url: `http://fantastic.provider.xyz:8080`
 - username: `tvjunkie`
 - password: `junkie.secret`
+- epg_url: `http://fantastic.provider.xyz:8080/xmltv.php?username=tvjunkie&password=junkie.secret`
 
 
 To use `m3u-filter` you need to create the configuration.
@@ -25,5 +26,31 @@ working_dir: ./data
 ```
 
 This configuration starts `m3u-filter`and listens on the 8901 port. The downloaded playlists are stored inside the `data`-folder in the current working directory.  
+
+Now we have to define the sources we want to import. We do this inside `source.yml`
+
+```yaml
+templates:
+- name: ALL_CHAN
+  value: 'Group ~ ".*"'
+sources:
+- inputs:
+    - type: xtream
+      url: 'http://fantastic.provider.xyz:8080'
+      epg_url: 'http://fantastic.provider.xyz:8080/xmltv.php?username=tvjunkie&password=junkie.secret'
+      username: tvjunkie
+      password: junkie.secret
+      options: {xtream_info_cache: true}
+  targets:
+    - name: all_channels
+      output:
+        - type: xtream
+      filter: "!ALL_CHAN!"
+      options: {ignore_logo: false, xtream_skip_live_direct_source: true, xtream_skip_video_direct_source: true}
+      sort:
+        match_as_ascii: true
+        groups:
+          order: asc
+```
 
 
