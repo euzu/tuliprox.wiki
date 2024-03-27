@@ -1,4 +1,9 @@
 ## Dockerize
+
+The relaese docker image can be found under `ghcr.io/euzu/m3u-filter:latest`
+
+If you want to build your own docker image you can use this files:
+
 Dockerfile
 ```dockerfile
 FROM gcr.io/distroless/base-debian12 as build
