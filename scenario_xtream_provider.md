@@ -53,4 +53,40 @@ sources:
           order: asc
 ```
 
+What did we do? First, we defined the input source based on the information we received from our provider.
+Then we defined a target that we will create from our source.
+This configuration creates a 1:1 copy (this is probably not what we want, but we discuss the filtering later).
+
+Now we need to define the user access to the created target. We need to define `api-proxy.yml`.
+
+```yaml
+server:
+- name: default
+  protocol: http
+  host: 192.168.1.41
+  http_port: '8901'
+  timezone: Europe/Berlin
+  message: Welcome to m3u-filter
+- name: external
+  protocol: https
+  host: tvjunkie.dyndns.org
+  http_port: '80'
+  https_port: '443'
+  rtmp_port: '1953'
+  timezone: Europe/Berlin
+  message: Welcome to m3u-filter
+user:
+- target: all_channels
+  credentials:
+  - username: xt
+    password: xt.secret
+    proxy: redirect
+    server: default
+  - username: xtext
+    password: xtext.secret
+    proxy: redirect
+    server: external
+```
+
+
 
