@@ -39,9 +39,9 @@ services:
     restart: unless-stopped
 ```
 
-The image should be around 16MB.
+The image should be around 24MB.
 ```sh
 m3u-filter$ docker images
 REPOSITORY                             TAG       IMAGE ID       CREATED        SIZE
-m3u-filter                             latest    c59e1edb9e56   1 day ago     14.6MB
+m3u-filter                             latest    c59e1edb9e56   1 day ago     23.4MB
 ```
