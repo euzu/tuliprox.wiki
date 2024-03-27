@@ -140,13 +140,46 @@ The simplest filter is:
 
 Ok, if you only want the Shopping categories, here it is: `Group ~ ".*Shopping.*"`. This includes all categories whose name contains shopping.
 
-Wait, we are missing groups that contain 'shopping'. Regular expressions are case-sensitive. You must explicitly define a case-insensitive regexp. `Group ~ "(?i).*Shopping.*"` will match everything containing Shopping, sHopping, ShOppInG,....
+Wait, we are missing categories that contain 'shopping'. Regular expressions are case-sensitive. You must explicitly define a case-insensitive regexp. `Group ~ "(?i).*Shopping.*"` will match everything containing Shopping, sHopping, ShOppInG,....
 
-But what if i want to revert the filter? I dont want any Shppping channel. How can i achieve this. Very simple use `NOT`.
+But what if i want to reverse the filter? I dont want a shoppping category. How can I achieve this? Quite simply with `NOT`.
 `NOT(Group ~ "(?i).*Shopping.*")`. Thats it. 
 
 
-You can combine Filter with AND and OR to create more complex filter.
+You can combine Filter with `AND` and `OR` to create more complex filter.
+
+For example:
+'(Group ~ "^FR.*" AND NOT(Group ~ "^FR.*SERIES.*" OR Group ~ "^DE.*EINKAUFEN.*" OR Group ~ "^EN.*RADIO.*" OR Group ~ "^EN.*ANIME.*"))'
+
+As you can see, this can become very complex and unmaintainable. This is where the templates come into play.
+
+We can disassemble the filter into smaller parts and combine them into a more powerfull filter.
+
+```yaml
+templates:
+- name: NO_SHOPPING
+  value: 'NOT(Group ~ "(?i).*Shopping.*" OR Group ~ "(?i).*Einkaufen.*") OR Group ~ "(?i).*téléachat.*"'
+- name: GERMAN_CHANNELS
+  value: 'Group ~ "^DE: .*"'
+- name: FRENCH_CHANNELS
+  value: 'Group ~ "^FR: .*"'
+- name: MY_CHANNELS
+  value: '!NO_SHOOPING! AND (!GERMAN_CHANNELS! OR !FRENCH_CHANNELS!)'
+
+sources:
+- inputs:
+    - type: xtream
+      ...
+  targets:
+    - name: all_channels
+      output:
+        - type: xtream
+      filter: "!MY_CHANNELS!"
+      ...
+```
+
+
+
 
 
 
