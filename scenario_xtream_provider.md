@@ -87,6 +87,21 @@ user:
     proxy: redirect
     server: external
 ```
+We have defined 2 server configurations. The `default` configuration is intended for use in the local network, the IP address is that of the computer on which `m3u-filter` is running. The `external` configuration is optional and is only required for access from outside your local network. External access requires port forwarding on your router and an SSL terminator proxy such as nginx and a dyndns provider configured from your router if you do not have a static IP address (this is outside the scope of this manual).
+
+The next section of `api-proxy.yml` contains the user definition. We can define for each `target` from the `source.yml` user.
+That means each `user` can only access one `target` from `source.yml`.  We named our target `all_channels` in `source.yml` and used this name for the user definition.  We defined 2 users, one for local access and one for external access. 
+
+
+To access a xtream api from our IPTV-application we need at least 3 information  the `url`, `username` and `password`.
+All this information are now defined in `api-proxy.yml`.
+- url: `http://192.168.1.41:8901`
+- username: `xt`
+- password: `xt.secret`
+
+
+
+
 
 
 
