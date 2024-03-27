@@ -1,4 +1,4 @@
-# Using `m3u-filter`with a xtream provider.
+# Using `m3u-filter` with a xtream provider.
 
 You have a provider who supports the xtream api.
 
@@ -178,8 +178,26 @@ sources:
       ...
 ```
 
+The resulting playlist contains all French and German channels except Shopping.
 
+Wait, we've only filtered categories, but what if I want to exclude a specific channel?
+No Problem. You can write a filter for your channel using the `Name` or `Title` property.
+`NOT(Title ~ "FR: TV5Monde")`. If you have this channel in different categories, you can alter your filter like:
+`NOT(Group ~ "FR: TF1" AND Title ~ "FR: TV5Monde")`.
 
-
-
+```yaml
+templates:
+- name: NO_SHOPPING
+  value: 'NOT(Group ~ "(?i).*Shopping.*" OR Group ~ "(?i).*Einkaufen.*") OR Group ~ "(?i).*téléachat.*"'
+- name: GERMAN_CHANNELS
+  value: 'Group ~ "^DE: .*"'
+- name: FRENCH_CHANNELS
+  value: 'Group ~ "^FR: .*"'
+- name: NO_TV5MONDE_IN_TF1
+  value: 'NOT(Group ~ "FR: TF1" AND Title ~ "FR: TV5Monde")'
+- name: EXCLUDED_CHANNELS
+  value: '!NO_TV5MONDE_IN_TF1! AND !NO_SHOOPING!'
+- name: MY_CHANNELS
+  value: '!EXCLUDED_CHANNELS! AND (!GERMAN_CHANNELS! OR !FRENCH_CHANNELS!)'
+```
 
