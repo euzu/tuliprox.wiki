@@ -23,9 +23,11 @@ Lets start with `config.yml`. An example basic configuration is:
 ```yaml
 api: {host: 0.0.0.0, port: 8901, web_root: ./web}
 working_dir: ./data
+update_on_boot: true
 ```
 
-This configuration starts `m3u-filter`and listens on the 8901 port. The downloaded playlists are stored inside the `data`-folder in the current working directory.  
+This configuration starts `m3u-filter`and listens on the 8901 port. The downloaded playlists are stored inside the `data`-folder in the current working directory. 
+The property `update_on_boot` is optional and can be helpful in the beginning until you have found a working configuration. I prefer to set it to false.
 
 Now we have to define the sources we want to import. We do this inside `source.yml`
 
@@ -89,8 +91,9 @@ user:
 ```
 We have defined 2 server configurations. The `default` configuration is intended for use in the local network, the IP address is that of the computer on which `m3u-filter` is running. The `external` configuration is optional and is only required for access from outside your local network. External access requires port forwarding on your router and an SSL terminator proxy such as nginx and a dyndns provider configured from your router if you do not have a static IP address (this is outside the scope of this manual).
 
-The next section of `api-proxy.yml` contains the user definition. We can define for each `target` from the `source.yml` user.
-That means each `user` can only access one `target` from `source.yml`.  We named our target `all_channels` in `source.yml` and used this name for the user definition.  We defined 2 users, one for local access and one for external access. 
+The next section of the `api-proxy.yml` contains the user definition. We can define users for each `target` from the `source.yml`.
+This means that each `user` can only access one `target` from `source.yml`.  We have named our target `all_channels` in `source.yml` and used this name for the user definition.  We have defined 2 users, one for local access and one for external access. 
+We have set the proxy type to `redirect`, which means that the client will be redirected to the original provider URL when opening a stream. If you set the proxy type to `reverse`, the stream will be streamed from the provider through `m3u-filter`. Based on the hardware you are running `m3u-filter` on, you can opt for the proxy type `reverse`. But you should start with `redirect` first until everything works well.
 
 
 To access a xtream api from our IPTV-application we need at least 3 information  the `url`, `username` and `password`.
@@ -99,7 +102,7 @@ All this information are now defined in `api-proxy.yml`.
 - username: `xt`
 - password: `xt.secret`
 
-
+Start `m3u-filter`,  fire up your IPTV-Application, enter credentials and watch.
 
 
 
