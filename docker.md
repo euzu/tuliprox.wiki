@@ -29,6 +29,9 @@ services:
     working_dir: /
     volumes:
       - ./data:/data
+      - ./config:/config
+      - ./backup:/backup
+      - ./downloads:/downloads
     ports:
       - "8901:8901"
     environment:
@@ -36,7 +39,7 @@ services:
     restart: unless-stopped
 ```
 
-The image should be around 15MB.
+The image should be around 16MB.
 ```sh
 m3u-filter$ docker images
 REPOSITORY                             TAG       IMAGE ID       CREATED        SIZE
