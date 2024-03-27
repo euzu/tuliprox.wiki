@@ -25,6 +25,7 @@ version: '3'
 services:
   m3u-filter:
     container_name: m3u-filter
+    # image: ghcr.io/euzu/m3u-filter:latest
     image: m3u-filter:latest
     working_dir: /
     volumes:
