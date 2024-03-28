@@ -149,7 +149,7 @@ But what if i want to reverse the filter? I dont want a shoppping category. How 
 You can combine Filter with `AND` and `OR` to create more complex filter.
 
 For example:
-'(Group ~ "^FR.*" AND NOT(Group ~ "^FR.*SERIES.*" OR Group ~ "^DE.*EINKAUFEN.*" OR Group ~ "^EN.*RADIO.*" OR Group ~ "^EN.*ANIME.*"))'
+`(Group ~ "^FR.*" AND NOT(Group ~ "^FR.*SERIES.*" OR Group ~ "^DE.*EINKAUFEN.*" OR Group ~ "^EN.*RADIO.*" OR Group ~ "^EN.*ANIME.*"))`
 
 As you can see, this can become very complex and unmaintainable. This is where the templates come into play.
 
