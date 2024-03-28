@@ -28,6 +28,9 @@ They have 2 fields:
 `options`  
 input options for `xtream` 
 - `xtream_info_cache` caches movie and series info to disk to reduce network traffic to provider.
+- `xtream_skip_live` true or false, live section can be skipped.
+- `xtream_skip_vod` true or false, vod section can be skipped. 
+- `xtream_skip_series` true or false, series section can be skipped.
 
 Example input config for `m3u`
 ```yaml
