@@ -22,6 +22,7 @@ There are four configuration files in yaml format.
 
 ## Scenarios
 - [[xtream provider|scenario_xtream_provider]]
+- [[enhanced mapping]]
 
 ## Other Topics
 - [[Program Arguments|program_arguments]]
