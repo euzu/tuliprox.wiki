@@ -20,7 +20,7 @@ There are four configuration files in yaml format.
 - [[api-proxy.yml|api-proxy]] is optional and used for api-endpoints for xtream and m3u server mimiking
 
 
-## Scenarios
+## Use Cases
 - [[xtream provider|scenario_xtream_provider]]
 - [[enhanced mapping]]
 
