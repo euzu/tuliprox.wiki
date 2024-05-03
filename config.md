@@ -9,6 +9,8 @@
 - [[messaging|config_messaging]]
 - [[video|config_video]]
 - [[update_on_boot|config_update_on_boot]]
+- [[web_ui_enabled|config_web_ui_enabled]]
+- [[web_auth|config_web_auth]]
 
 An example config file looks like:
 
@@ -18,6 +20,12 @@ threads: 0
 working_dir: /home/m3u-filter/data
 backup_dir: /home/m3u-filter/.backup
 update_on_boot: true
+web_ui_enabled: true
+web_auth:
+  enabled: true
+  secret: my.really.secret.secret
+  issuer: m3u_filter
+  userfile: user.txt
 # sec  min   hour   day of month   month   day of week   year
 schedule: "0  0  8,12,16,20,22,1  *  *  *  *"
 messaging:
