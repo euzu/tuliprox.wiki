@@ -27,7 +27,7 @@ test: $argon2id$v=19$m=19456,t=2,p=1$QUpBWW5uellicTFRUU1tR0RVYVVEUTN5UEJDaWNWQnI
 nobody: $argon2id$v=19$m=19456,t=2,p=1$Y2FROE83ZDQ1c2VaYmJ4VU9YdHpuZ2c2ZUwzVkhlRWFpQk80YVhNMEJCSlhmYk8wRE16UEtWemV2dk81cmNaNw$BB81wmEm/faku/dXenC9wE7z0/pt40l4YGh8jl9G2ko
 ```
 
-The password can be generated with
-`./m3u-filter  -p /op/m3u-filter/config --genpwd`
+The password can be generated with ( /opt/m3u-filter/config should be replaced with your path)
+`./m3u-filter  -p /opt/m3u-filter/config --genpwd`
 
 The encrypted pasword needs to be added manually into the users file.
