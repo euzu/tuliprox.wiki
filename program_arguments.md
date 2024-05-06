@@ -32,3 +32,5 @@ The Url should look like `http://<IP-Address>:<Port>`.  You need to replace `<IP
 
 
 The log level can be set through `M3U_FILTER_LOG` env var.
+
+Log Level has module support like `m3u_filter::util=error,m3u_filter::filter=debug,m3u_filter=debug`
