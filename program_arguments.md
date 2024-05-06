@@ -29,3 +29,6 @@ This means, even disabled inputs and targets are processed when the given target
 If you run with `-s` argument, the `-t` is ignored. This starts `m3u-filter`in server mode.  
 In Server mode the `Web-UI` is accesible through a browser. The port is defined in the [[config.yml|config]] file.
 The Url should look like `http://<IP-Address>:<Port>`.  You need to replace `<IP-Address>` and `<Port>`
+
+
+The log level can be set through `M3U_FILTER_LOG` env var.
