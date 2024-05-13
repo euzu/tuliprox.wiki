@@ -21,6 +21,7 @@ There are four configuration files in yaml format.
 
 
 ## Use Cases
+- [[m3u provider|scenario_m3u_provider]]
 - [[xtream provider|scenario_xtream_provider]]
 - [[enhanced mapping]]
 
