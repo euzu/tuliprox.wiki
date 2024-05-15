@@ -29,8 +29,13 @@ nobody: $argon2id$v=19$m=19456,t=2,p=1$Y2FROE83ZDQ1c2VaYmJ4VU9YdHpuZ2c2ZUwzVkhlR
 
 The password can be generated with ( /opt/m3u-filter/config should be replaced with your path)
 
-```sh
+```shell
 ./m3u-filter  -p /opt/m3u-filter/config --genpwd
+```
+
+or with docker
+```shell
+docker container exec -it m3u-filter ./m3u-filter --genpwd
 ```
 
 The encrypted pasword needs to be added manually into the users file.
