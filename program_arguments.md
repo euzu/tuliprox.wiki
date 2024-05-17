@@ -15,6 +15,8 @@ Options:
   -l, --log-level <LOG_LEVEL>  log level
   -h, --help                   Print help
   -V, --version                Print version
+  --genpwd                     Generate password for WebUI Authentication
+  --healthcheck                Healtcheck for docker
 ```
 
 `m3u-filter`searches in the current directory for the configuration files.  
