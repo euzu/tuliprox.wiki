@@ -9,7 +9,7 @@ Each input has the following attributes:
   - `persist` is optional, you can skip or leave it blank to avoid persisting the input file. The `{}` in the filename is filled with the current timestamp.
   - `url` for type `m3u` is the download url or a local filename of the input-source. For type `xtream`it is `http://<hostname>:<port>`
   - `epg_url` _optional_ xmltv url
-  - `headers` is optional, used only for type `xtream`
+  - `headers` is optional
   - `username` only mandatory for type `xtream`
   - `pasword`only mandatory for type `xtream`
   - `prefix` is optional, it is applied to the given field with the given value
