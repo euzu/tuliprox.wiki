@@ -82,7 +82,7 @@ Attributes is a map of key value pairs. Valid keys are:
 - `audio_track`
 - `time_shift`
 - `rec`
-- `source`
+- `url`
 
 If the regexps matches, the given fields will be set to the new value
 You can use `captures` in attributes.
