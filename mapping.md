@@ -32,6 +32,7 @@ Has the following top level entries:
 - `id` _mandatory_
 - `match_as_ascii` _optional_ default is `false`
 - `mapper` _mandatory_
+- `counter` _optional_
 
 ### 2.3.1 `id`
 Is referenced in the `config.yml`, should be a unique identifier
@@ -166,6 +167,64 @@ assignments:
    title: name
 ```
 This configuration sets `title` property to the value of `name`.
+
+
+#### 2.3.3.6 `transform`
+
+`transform` is a list of transformations.
+
+Each transformation can have the following attributes:
+- `field` _mandatory_ the field where the transformation will be applied
+- `modifier` _mandatory_, values are: `lowercase`, `uppercase` and `capitalize`
+- `pattern` _optional_  is a regular expression (not filter!) with captures. Only needed when you want to transform parts of the property.
+
+For example: first 3 chars of channel name to lowercase: 
+
+```yaml
+      mapper:
+        - pattern: 'Group ~ ".*"'
+          transform:
+          - field: name
+            pattern: "^(...)"
+            modifier: lowercase
+```
+
+channel name to uppercase:
+
+```yaml
+      mapper:
+        - pattern: 'Group ~ ".*"'
+          transform:
+          - field: name
+            modifier: uppercase
+```
+
+
+### 2.3.4 counter
+
+Each mapping can have a  list of counter.
+
+A counter has the following fields:
+- `filter`: filter expression
+- `value`: an initial start value
+- `field`: `title`, `name`, `chno`
+- `modifier`: `assign`, `suffix`, `prefix`
+- `concat`: is _optional_ and only used if `suffix` or `prefix` modifier given.
+
+```yaml
+mapping:
+  - id: simple
+    match_as_ascii: true
+    counter:
+      - filter: 'Group ~ ".*FR.*"'
+        value: 9000
+        field: title
+        modifier: suffix
+        concat: " - "
+    mapper:
+      - <Mapper definition>
+```
+
 
 ### 2.5 Example mapping.yml file.
 ```yaml
