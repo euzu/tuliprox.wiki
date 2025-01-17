@@ -69,7 +69,14 @@ Target options are:
 - `xtream_resolve_vod` when you have xtream source and want to resolve vod
 - `xtream_resolve_vod_delay` delay between each url call in seconds
 
+Because xtream api delivers only the metadata to series, we need to fetch the series and resolve them. But be aware,
+each series info entry needs to be fetched one by one.
+- `xtream_resolve_series` if is set to `true` and you have xtream input and m3u output, the series are fetched and resolved.
+  This can cause a lot of requests to the provider. Be cautious when using this option.
+- `xtream_resolve_series_delay` to avoid a provider ban you can set the seconds between series_info_request's. Default is 2 seconds.
+  But be aware that the more series entries there are, the longer the process takes.
 For `xtream_resolve_(vod|series)` the files are only fetched one for each input and cached. Only new and modified ones are updated.
+
 
 `strm` output has additional options
 - `underscore_whitespace` replaces all whitespaces with `_` in the path.
@@ -85,13 +92,6 @@ For `xtream_resolve_(vod|series)` the files are only fetched one for each input 
 - `xtream_skip_live_direct_source`  if true the direct_source property from provider for live is ignored
 - `xtream_skip_video_direct_source`  if true the direct_source property from provider for movies is ignored
 - `xtream_skip_series_direct_source`  if true the direct_source property from provider for series is ignored
-
-Because xtream api delivers only the metadata to series, we need to fetch the series and resolve them. But be aware,
-each series info entry needs to be fetched one by one.
-- `xtream_resolve_series` if is set to `true` and you have xtream input and m3u output, the series are fetched and resolved.
-  This can cause a lot of requests to the provider. Be cautious when using this option.
-- `xtream_resolve_series_delay` to avoid a provider ban you can set the seconds between series_info_request's. Default is 2 seconds.
-  But be aware that the more series entries there are, the longer the process takes.
 
 ### `filter`
 The filter is a string with a filter statement.
