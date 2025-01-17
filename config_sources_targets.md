@@ -64,6 +64,12 @@ Target options are:
 - `ingore_logo` logo attributes are ignored to avoid caching logo files on devices.
 - `share_live_streams` to share live stream connections  in reverse proxy mode.
 - `remove_duplicates` to remove duplicate entries based on stream url compare.
+- `xtream_resolve_series` when you have xtream source and want to resolve series
+- `xtream_resolve_series_delay` delay between each url call in seconds
+- `xtream_resolve_vod` when you have xtream source and want to resolve vod
+- `xtream_resolve_vod_delay` delay between each url call in seconds
+
+For `xtream_resolve_(vod|series)` the files are only fetched one for each input and cached. Only new and modified ones are updated.
 
 `strm` output has additional options
 - `underscore_whitespace` replaces all whitespaces with `_` in the path.
