@@ -63,6 +63,7 @@ Target options are:
 
 - `ingore_logo` logo attributes are ignored to avoid caching logo files on devices.
 - `share_live_streams` to share live stream connections  in reverse proxy mode.
+- `remove_duplicates` to remove duplicate entries based on stream url compare.
 
 `strm` output has additional options
 - `underscore_whitespace` replaces all whitespaces with `_` in the path.
