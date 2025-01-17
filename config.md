@@ -6,6 +6,7 @@
 - [[working_dir|config_working_dir]]
 - [[backup_dir|config_backup_dir]]
 - [[schedule|config_schedule]]
+- [[reverse_proxy|config_reverse_proxy]]
 - [[messaging|config_messaging]]
 - [[video|config_video]]
 - [[update_on_boot|config_update_on_boot]]
@@ -27,7 +28,24 @@ web_auth:
   issuer: m3u_filter
   userfile: user.txt
 # sec  min   hour   day of month   month   day of week   year
-schedule: "0  0  8,12,16,20,22,1  *  *  *  *"
+schedules:
+- schedule: "0  0  8  *  *  *  *"
+  targets:
+  - vod_channels
+- schedule: "0  0  10  *  *  *  *"
+  targets:
+  - series_channels
+- schedule: "0  0  20  *  *  *  *"
+reverse_proxy:
+  stream:
+    retry: true
+    buffer:
+      enabled: true
+      size: 1024
+  cache:
+    size: 100KB
+    enabled: true
+    dir: ./cache
 messaging:
   notify_on:
     - error
