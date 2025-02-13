@@ -13,6 +13,11 @@
 - [[web_ui_enabled|config_web_ui_enabled]]
 - [[web_auth|config_web_auth]]
 - [[log|config_log]]
+- `user_access_control` default is false, if enabled `max_connections`, `status`, `exp_date` are checked for user access
+- `channel_unavailable_file` is the ts file which is played when a provider stream is not available.
+You can convert an image with `ffmpeg`.
+`ffmpeg -loop 1 -i freeze_frame.jpg -t 10 -r 1 -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p freeze_frame.ts` 
+
 
 An example config file looks like:
 
