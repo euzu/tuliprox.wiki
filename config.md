@@ -12,6 +12,7 @@
 - [[update_on_boot|config_update_on_boot]]
 - [[web_ui_enabled|config_web_ui_enabled]]
 - [[web_auth|config_web_auth]]
+- [[log|config_log]]
 
 An example config file looks like:
 
