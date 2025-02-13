@@ -68,4 +68,8 @@ video:
     directory: /tmp/
     organize_into_directories: true
     episode_pattern: '.*(?P<episode>[Ss]\d{1,2}(.*?)[Ee]\d{1,2}).*'
+log:
+  sanitize_sensitive_info: true
+  log_level: debug
+  active_clients: true
 ```
