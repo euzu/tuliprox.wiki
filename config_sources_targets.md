@@ -83,6 +83,8 @@ For `xtream_resolve_(vod|series)` the files are only fetched one for each input 
 - `underscore_whitespace` replaces all whitespaces with `_` in the path.
 - `cleanup` deletes the directory given at `filename`.
 - `kodi_style` tries to rename `filename` with [kodi style](https://kodi.wiki/view/Naming_video_files/TV_shows).
+- `strm_props` you can add properties like `#KODIPROP:seekable=true|false`, `#KODIPROP:inputstream=inputstream.ffmpeg` or `"#KODIPROP:http-reconnect=true`.
+
 
 `m3u` output has additional options
 - `m3u_include_type_in_url`, default false, if true adds the stream type `live`, `movie`, `series` to the url of the stream.
