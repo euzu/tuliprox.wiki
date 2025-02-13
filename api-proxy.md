@@ -47,17 +47,13 @@ server:
   - name: default 
     protocol: http
     host: 192.168.0.3
-    http_port: 80
-    https_port: 443
-    rtmp_port: 0
+    port: 80
     timezone: Europe/Paris
     message: Welcome to m3u-filter
   - name: external
-    protocol: http
+    protocol: https
     host: my_external_domain.com
-    http_port: 80
-    https_port: 443
-    rtmp_port: 0
+    port: 443
     timezone: Europe/Paris
     message: Welcome to m3u-filter
 user:
