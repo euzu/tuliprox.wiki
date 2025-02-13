@@ -4,7 +4,7 @@
 
 Each input has the following attributes:
 
-  - `name` is optional, if set it must be unique, should be set for the webui
+  - `name` is mandatory, it must be unique
   - `type` is optional, default is `m3u`. Valid values are `m3u` and `xtream`
   - `enabled` is optional, default is true, if you disable the processing is skipped. (The '-t' cli-argument overrides this option)
   - `persist` is optional, you can skip or leave it blank to avoid persisting the input file. The `{}` in the filename is filled with the current timestamp.
@@ -37,13 +37,17 @@ Example input config for `m3u`
 ```yaml
 sources:
 - inputs:
-    - url: 'test-input.m3u'
+    - name: input1
+      url: 'test-input.m3u'
       epg_url: 'test-epg.xml'
       enabled: false
       persist: 'playlist_1_{}.m3u'
-    - url: 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ad.m3u'
-    - url: 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/au.m3u'
-    - url: 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/za.m3u'
+    - name: input2
+      url: 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ad.m3u'
+    - name: input3
+      url: 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/au.m3u'
+    - name: input4
+      url: 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/za.m3u'
   targets:
    - name: test
      output:
@@ -55,7 +59,8 @@ Example input config for `xtream`
 ```yaml
 sources:
   inputs:
-    - type: xtream
+    - name: local
+      type: xtream
       persist: 'playlist_1_1{}.m3u'
       headers:
         User-Agent: "Mozilla/5.0 (Linux; Tizen 2.3) AppleWebKit/538.1 (KHTML, like Gecko)Version/2.3 TV Safari/538.1"
