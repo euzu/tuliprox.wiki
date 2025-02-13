@@ -22,6 +22,8 @@ threads: 0
 working_dir: /home/m3u-filter/data
 backup_dir: /home/m3u-filter/.backup
 update_on_boot: true
+user_access_control: false
+channel_unavailable_file: /freeze_frame.ts
 web_ui_enabled: true
 web_auth:
   enabled: true
