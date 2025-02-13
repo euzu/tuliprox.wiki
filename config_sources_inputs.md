@@ -32,6 +32,10 @@ input options for `xtream`
 - `xtream_skip_live` true or false, live section can be skipped.
 - `xtream_skip_vod` true or false, vod section can be skipped. 
 - `xtream_skip_series` true or false, series section can be skipped.
+- `xtream_live_stream_without_extension` default is `false`.  Some providers don't like `.ts`  extension, some providers need it.
+  Now you can disable or enable it for a provider.
+- `xtream_live_stream_use_prefix` default is `true`.  Some providers don't like `/live/`  prefix for streams, some providers need it.
+  Now you can disable or enable it for a provider.
 
 Example input config for `m3u`
 ```yaml
