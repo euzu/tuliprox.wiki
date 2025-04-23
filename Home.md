@@ -1,6 +1,7 @@
 # **DEPRECATED**
 # **Wiki is currently behind the README.md**
-![m3ufilter-logo](https://github.com/user-attachments/assets/a654f9e8-4b97-471f-9989-1e8372d1756e)
+
+![m3ufilter-logo](https://github.com/user-attachments/assets/8ef9ea79-62ff-4298-978f-22326c5c3d02)
 
 
 Some of the `m3u-filter` features are:
